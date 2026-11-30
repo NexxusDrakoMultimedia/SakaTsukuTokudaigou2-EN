@@ -58,7 +58,7 @@
 {"id":"fd7c","jah":"2f94f4f9eac3301cca126353622472e3","en":"Chubu","max_bytes":8,"refs":1,"ctx":"ptr@fb80"}
 {"id":"fd84","jah":"4cdae619ef309e9ba80bf9e461b32dc5","en":"Tokai","max_bytes":8,"refs":1,"ctx":"ptr@fb88"}
 {"id":"fd8c","jah":"851e047322b0b2adfbe43a1c1da98259","en":"Kansai","max_bytes":8,"refs":1,"ctx":"ptr@fb90"}
-{"id":"fd94","jah":"f2a9cf3006c70c99d645d1354bef85b9","en":"China","max_bytes":8,"refs":1,"ctx":"ptr@fb98"}
+{"id":"fd94","jah":"f2a9cf3006c70c99d645d1354bef85b9","en":"Chugoku","max_bytes":8,"refs":1,"ctx":"ptr@fb98"}
 {"id":"fd9c","jah":"211f43b037863cb5344115ae0be29af2","en":"Shikoku","max_bytes":8,"refs":1,"ctx":"ptr@fba0"}
 {"id":"fda4","jah":"ae2b1d04d39913f690739d11d1ec9626","en":"Kyushu","max_bytes":8,"refs":1,"ctx":"ptr@fba8"}
 {"id":"fdac","jah":"985f59f6c281dffb7205b98d16b44edf","en":"Amami","max_bytes":8,"refs":1,"ctx":"ptr@fbb0"}

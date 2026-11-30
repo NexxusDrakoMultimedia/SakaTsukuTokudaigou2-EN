@@ -1308,7 +1308,7 @@
 {"id":"66608","jah":"2f94f4f9eac3301cca126353622472e3","en":"Chubu","max_bytes":8,"refs":1,"ctx":"ptr@6640c"}
 {"id":"66610","jah":"4cdae619ef309e9ba80bf9e461b32dc5","en":"Tokai","max_bytes":8,"refs":1,"ctx":"ptr@66414"}
 {"id":"66618","jah":"851e047322b0b2adfbe43a1c1da98259","en":"Kansai","max_bytes":8,"refs":1,"ctx":"ptr@6641c"}
-{"id":"66620","jah":"f2a9cf3006c70c99d645d1354bef85b9","en":"China","max_bytes":8,"refs":1,"ctx":"ptr@66424"}
+{"id":"66620","jah":"f2a9cf3006c70c99d645d1354bef85b9","en":"Chugoku","max_bytes":8,"refs":1,"ctx":"ptr@66424"}
 {"id":"66628","jah":"211f43b037863cb5344115ae0be29af2","en":"Shikoku","max_bytes":8,"refs":1,"ctx":"ptr@6642c"}
 {"id":"66630","jah":"ae2b1d04d39913f690739d11d1ec9626","en":"Kyushu","max_bytes":8,"refs":1,"ctx":"ptr@66434"}
 {"id":"66638","jah":"985f59f6c281dffb7205b98d16b44edf","en":"Amami","max_bytes":8,"refs":1,"ctx":"ptr@6643c"}

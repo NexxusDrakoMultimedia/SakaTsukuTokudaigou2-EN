@@ -365,7 +365,7 @@ The corpus holds ~900 pre-merger (c. 1999) municipality names, so these rules ap
 | Town 町 / Village 村 | Name + `-cho` / `-mura` | 大島町 -> Oshima-cho |
 | Collisions (same name, different rank) | The rank suffix is mandatory on the *less common* one | 大島郡 `Oshima-gun`, 大島町 `Oshima-cho`, 清水市 `Shimizu`, 清水町 `Shimizu-cho` |
 | Island 島 | Name + Island only if it is a standalone entry | 種子島 -> Tanegashima (the 島 is part of the name; no extra "Island") |
-| Region 地方 | `Tohoku, Kanto, Chubu, Tokai, Kansai, Shikoku, Kyushu, Okinawa` | 近畿 -> Kansai (decided: the familiar English name, not Kinki) |
+| Region 地方 | `Tohoku, Kanto, Chubu, Tokai, Kansai, Chugoku, Shikoku, Kyushu, Okinawa` | 近畿 -> Kansai (decided: the familiar English name, not Kinki).  中国 in the region list (between 近畿 and 四国) -> Chugoku, never "China"; 中国 in the country list (between Thailand and Kuwait) and 中国代表 stay China |
 | Old provinces | Romanised, no suffix | 陸奥 Mutsu, 陸中 Rikuchu, 陸前 Rikuzen, 羽後 Ugo, 常陸 Hitachi |
 | Foreign places | English exonym | 北ｱｲﾙﾗﾝﾄﾞ -> Northern Ireland, 北朝鮮 -> North Korea, 韓国 -> South Korea, 香港 -> Hong Kong, 台湾 -> Taiwan |
 | 国未定 | Undecided | |
