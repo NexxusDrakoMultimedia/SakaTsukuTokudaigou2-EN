@@ -3,16 +3,23 @@
 Scope: expansion rank 4 of `docs/expansion/field-widths.md`.  The pointer-referenced half-width katakana pool strings
 (`fmt: "hwptr"` records of `tools/textfmt_hwkana.py`: club-name words, nations, leagues, foreign name parts, sponsors; 112,982
 records, 76 overlays, slots of 4 / 8 / 12 / 16 bytes) used to be written in place only, so an English form had to fit the 4 / 8 /
-12-byte slot.  They can now be moved: the limit becomes the free space of the overlay's pool.  Status: PROVEN offline (unit tests,
-read-back of every pointer in a full build), UNPROVEN in the game.  The flag is OFF by default.
+12-byte slot.  They can now be moved: the limit becomes the free space of the overlay's pool.
+
+**Status (2026-12-01).**  ON in every release: the flag's own default is `off`, but `--refit on`, which is in the standard flags
+(`tools/release.toml`), forces it on, so 0.1.0-beta.1 and 0.1.0-beta.2 both ship with it.  PROVEN offline (unit tests, read-back of
+every pointer in a full build, section 5).  Played in Flycast on the trial discs prop10e to prop10j and on the two beta release discs
+(beta.2: five matches, Name Entry, loading an existing save).  UNPROVEN: real hardware (the 4-byte alignment of section 6 is meant to rule out word-access faults on the SH-4, never seen on a
+console), other emulators and a full-season run.  Counts: section 7.
 
 ## 1. Usage
 
 ```
 python -I -X utf8 tools/build_patch.py --hw-relocate on  ...      # relocate what does not fit, everything else stays in place
 python -I -X utf8 tools/build_patch.py --hw-relocate force ...    # test hook: relocate every string (round trip of the whole pool)
-python -I -X utf8 tools/build_patch.py --hw-relocate off  ...     # default: in place only (as before)
+python -I -X utf8 tools/build_patch.py --hw-relocate off  ...     # flag default: in place only (as before)
 ```
+
+`--refit on` sets `--hw-relocate on` whatever this flag says (`build_patch.py`), so the standard and release builds always relocate.
 
 With every English form short enough for its slot the build is byte-identical for `off`, `on` (digest checked: 0 bytes
 different) - a string that fits is written exactly where `apply()` wrote it.  `--share dup` also lets identical relocated strings
@@ -43,7 +50,8 @@ share one copy (same unproven "strings are read-only" assumption as for the text
   another pointer target lies inside the slot (29 records in 9 overlays, e.g. a pointer to the second half of the string) the
   string can only be written in place (as before) and its slot is not lent to other strings.
 * Bytes outside the slots of translated relocatable records and outside the rewritten pointer words are never touched
-  (proved per overlay over all 76 overlays by `tools/test_hwreloc.py`).
+  (proved per overlay by `tools/test_hwreloc.py`: all 76 overlays before the denylist of section 6, the 70 with movable records
+  since then).
 * Everything is deterministic (sorted, no hash order); the library default alignment of relocated strings is 1 byte, `build_patch` places
   them 4-byte aligned (`HW_ALIGN`, section 6).  UNKNOWN: whether any game code reads hw strings with word accesses (strings are read with
   byte copies in all code seen so far).  **Section 6 (s8gf) supersedes the statement that every pointer-referenced hwptr record may move:
@@ -75,8 +83,9 @@ A fresh `textdb extract` + `preserve_en` would reset `max_bytes` to the slot and
 
 * `python -I -X utf8 tools/test_hwreloc.py`: synthetic pool (fit == `apply()`, long string moves, no room fails and keeps
   Japanese, only slot and pointer-table bytes change, determinism, share, align, forced identity, stale / index / refs mismatch /
-  overlap / suffix pointer / protected range), forced identity round trip over all 76 real overlays (112,953 strings, 29 refused
-  for suffix pointers, every pointer reads back the Japanese string, only slot / pointer bytes changed), `build_patch` with a
+  overlap / suffix pointer / protected range), forced identity round trip over the real overlays (every pointer reads back the
+  Japanese string, only slot / pointer bytes changed; 2026-12-01: 70 overlays, 112,539 strings, 26 refused for suffix pointers.
+  Before the denylist of section 6 it ran over 76 overlays, 112,953 strings, 29 refused), `build_patch` with a
   scratch DB (off fails with a hint, on relocates, flag on == flag off when everything fits), the budget tool.
 * `tools/re/hwr_verify.py DUMPDIR [TDB]`: independent read-back of a `--dump` build: for every hwptr record with English every
   original pointer word reads the English (or the Japanese for a refused string).  Forced real build: 114,155 pointers read English
@@ -139,3 +148,17 @@ have a code reader whose element pointer is only passed on / read bytewise, the 
 an existing record, the known Damui / Nuchitos bases are on it, no club-word table record is, the list equals the scan, real overlays:
 no relocated string is denied or non-text and all start 4-byte aligned).  `build/s8gf_probe.py` proves it on the built disc bytes (`docs/pipeline.md` 9.4).  Residual risk: the use analysis is a heuristic over straight-line code (36 instructions); a base literal whose
 indexing happens later and far from the load would look like text if its pointer word also has a neighbouring pointer.  Not seen on screen.
+
+## 7. Counts (2026-12-01, working form and `tools/test_hwreloc.py`)
+
+| What | Count |
+|---|---|
+| `hwptr` records | 114,074 in 78 overlays |
+| pointer-referenced, not `hwpool` (budget 40, field `slot` set by section 3) | 112,982 in 76 overlays |
+| on the denylist `translation/hw_inplace.tsv` (section 6) | 417 in 71 overlays (85 base, 63 head, 269 unknown) |
+| movable (`is_relocatable`: pointer-referenced, not denied) | 112,565 in 70 overlays |
+| forced identity round trip of the test | 112,539 strings, 26 refused for suffix pointers |
+
+The six overlays with pointer-referenced records but nothing movable are `ATFIRST/HELP.BIN`, `FLOW_PRG/HELP.BIN` (1 record each) and
+`FLOW_PRG/ESTABLIS.BIN`, `INVEST.BIN`, `LOCAL.BIN`, `TOWNDATA.BIN` (16 or 17 records each): every such record there is denied.  Older
+sections quote 76 overlays because they were written before the denylist existed.

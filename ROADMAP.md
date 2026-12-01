@@ -1,6 +1,6 @@
 # Roadmap
 
-Where the English patch for Sakatsuku Tokudaigou 2 (Dreamcast, HDR-0183) goes after 0.1.0-beta.1.  This is a plan, not a promise: **no dates are given**, and an item moves only when it has been built and tested.  Each item says what is implemented, what is only designed, and what is untested.  Facts come from the maintainers' investigation notes in `docs/`; where nothing was checked, the text says "untested" or "not yet investigated".
+Where the English patch for Sakatsuku Tokudaigou 2 (Dreamcast, HDR-0183) goes after 0.1.0-beta.2 (last updated 2026-12-01).  This is a plan, not a promise: **no dates are given**, and an item moves only when it has been built and tested.  Each item says what is implemented, what is only designed, and what is untested.  Facts come from the maintainers' investigation notes in `docs/`; where nothing was checked, the text says "untested" or "not yet investigated".
 
 ## 1. Principles
 
@@ -12,7 +12,7 @@ Where the English patch for Sakatsuku Tokudaigou 2 (Dreamcast, HDR-0183) goes af
 
 ## 2. Plan for 0.1.0 (the regular release)
 
-0.1.0-beta.1 is released (tag `v0.1.0-beta.1`).  The next steps are beta.2, then rc.1, then 0.1.0.
+0.1.0-beta.1 (tag `v0.1.0-beta.1`, 2026-11-14) and 0.1.0-beta.2 (tag `v0.1.0-beta.2`, 2026-11-16) are released.  The next steps are rc.1, then 0.1.0.  Fixes made since beta.2 are collected under `[Unreleased]` in `CHANGELOG.md` (so far: the Chugoku region shown as `China`, and the `UAE Stadium` / `US Stadium` captions).
 
 ### 2.1 Testing breadth
 
@@ -26,11 +26,12 @@ All testing so far was in the Flycast emulator.  Still to do:
 
 ### 2.2 Known-issues triage
 
-Copied from `CHANGELOG.md`, grouped.  Each is to be fixed, accepted or moved to a later version.
+Copied from `CHANGELOG.md` (beta.1 and beta.2), grouped.  Each is to be fixed, accepted or moved to a later version.  The beta.1 issue of the in-match team-instruction label (`Attack/D` / `efend`) was fixed in beta.2 and is no longer listed.
 
 **Visible on screen**
 
-- In-match team-instruction label (HOME / AWAY): the repaint is incomplete and a remnant of the old picture (`efend`) can show.
+- Annual report: money amounts use the report's own English formats instead of the money hook, so they are glued (`13oku 1500man`, `58 man`, `5000 Yen`).  Not yet seen on screen.
+- The head-count formats (kanji for man and people) of ten overlays (`CHALMODE`, `DRSHRANK`, `DRSISEKI`, `DRSJAPAN`, `DRSLIST`, `DRSSRANK`, `GETREP`, `PL_EDIT`, `SELNAT`, `TV_EVENT`) are still Japanese.
 - Name tags: the tag icon can overlap the name.
 - In-match player tags show initials only.
 - Player List: the `Age 31` field pokes past its panel.
@@ -61,12 +62,12 @@ Copied from `CHANGELOG.md`, grouped.  Each is to be fixed, accepted or moved to 
 - VQ textures: 236 of 637 ship as-is with a re-quantised codebook.  Redrawing them as raw textures (`docs/texture-delta.md` section 6, option b) is to be looked at before the non-beta release.
 - Run the REUSE lint and fix what it reports.
 - Merge `doc/` and `docs/` into one folder.
-- Update `docs/hw-relocation.md` and the playtest checklist section 7: both still call half-width relocation off and unproven, although the standard build turns it on through `--refit on` and it was played on prop10e to prop10j.  Counts in that document are also out of date (it says 76 overlays; the current test reports 70).  Add one line to Known issues about the alignment rule.
+- Done 2026-12-01: `docs/hw-relocation.md` and the playtest checklist section 7 now say that half-width relocation is on in every release (through `--refit on`), what was played and what is unproven, and the hw-relocation document has dated counts (76 overlays carry relocatable records, 70 still have movable ones after the denylist).  Still open: one line in the changelog's Known issues about the alignment rule (relocated strings start 4-byte aligned; together with the denylist this leaves about 23,800 refit forms at the short form, and the alignment has not been checked on hardware).
 - Finish the playtest sheet so testers have one place to report.
 
 ### 2.4 Exit criteria
 
-- 0.1.0-beta.2 gathers fixes from testing.
+- 0.1.0-beta.2 gathered fixes from testing (released 2026-11-16).
 - 0.1.0-rc.1 is cut when the full-season playthrough and the extra-emulator check turn up nothing new.
 - After rc.1 only blockers change.  If one does, another rc is cut.
 - 0.1.0 is the same bytes as the last rc, with the version and changelog updated.
@@ -110,11 +111,11 @@ All three are OPTIONAL and off by default.
 
 These are not layers.
 
-**Half-width pointer relocation (`--hw-relocate`).**  Implemented and already in 0.1.0-beta.1: the standard flags include `--refit on`, which forces it on.  Played in Flycast on prop10e to prop10j; the offline tests (`tools/test_hwguard.py`, `tools/test_hwreloc.py`) pass.  A guard with a 417-record denylist stops table bases from moving (an earlier unguarded version broke the Event and scout screens).  Open: real hardware, a full-season run, and whether 2-byte alignment (which would win back 3,424 forms) is safe.  The three over-cap forms and 13-character club names are out of its reach.  Placement: stays in 0.1.0; alignment 2 and guard improvements are 0.2.0 or later, behind a boot test and a scan for word-sized reads.
+**Half-width pointer relocation (`--hw-relocate`).**  Implemented and in 0.1.0-beta.1 and beta.2: the standard flags include `--refit on`, which forces it on.  Played in Flycast on prop10e to prop10j and on both beta release discs; the offline tests (`tools/test_hwguard.py`, `tools/test_hwreloc.py`) pass.  A guard with a 417-record denylist stops table bases from moving (an earlier unguarded version broke the Event and scout screens).  Open: real hardware, a full-season run, and whether 2-byte alignment (which would win back 3,424 forms) is safe.  The three over-cap forms and 13-character club names are out of its reach.  Placement: stays in 0.1.0; alignment 2 and guard improvements are 0.2.0 or later, behind a boot test and a scan for word-sized reads.
 
 **Proportional scaling of other windows (`--prop-scale`).**  Implemented and proven only in the SH-4 simulator at routine level.  Never booted, off in the standard build.  It makes windows other than the 24 px class use the proportional width table scaled to their size, giving more characters per line (estimated, not measured: about 70 glyphs per message line against 59).  Not a style choice, so it belongs in the base once proven.  Not ready as written: it also touches two window classes (EVENT and WEEKLY) next to an unresolved Event-screen hang seen on an early build.  Plan: narrow it so those stay unchanged, add a test against the real overlay, boot one trial disc, play the checklist screens, and promote only if nothing regresses.  The narrower `--small-prop` (option and training windows) is already in the release, itself not yet seen in a long play.  Placement: 0.1.0 only if it passes before rc.1, otherwise 0.2.0.
 
-**Money and number fixes that are not style.**  The annual report (NENREP) is not covered by the money formatter (`docs/number-formats.md` marks it open), so positive amounts there may still print Japanese kanji and the red form reads `Y%s/%s`.  **The 0.1.0-beta.1 changelog overstates this** by listing the annual report among the screens that show oku and man; it is to be corrected in beta.2 and listed under Known issues.  NENREP coverage is a base fix (it is a gap, not a taste choice).  The crowd line uses `man` for people while the population graph header says `10k`: this is a consistency decision, and if it turns out to be a matter of taste it becomes optional (with the western crowd line) instead of a base change.  Neither has been looked at beyond the investigation.  Placement: 0.1.0 or 0.2.0 depending on triage.
+**Money and number fixes that are not style.**  The annual report (NENREP) is not covered by the money formatter (`docs/number-formats.md` marks it open).  Since beta.2 its own money formats and its head counts are English, written in place (`13oku 1500man`, `  1man 2345ppl`), but the amounts are glued instead of spaced like the rest of the game, and none of it has been seen on screen.  The beta.1 changelog's overstatement was corrected in beta.2, and the gap is listed under Known issues.  Hooking NENREP into the money formatter is a base fix (it is a gap, not a taste choice).  The same head-count formats in ten other overlays are still Japanese; translating them is also a base fix.  The crowd line uses `man` for people while the population graph header says `10k`: this is a consistency decision, and if it turns out to be a matter of taste it becomes optional (with the western crowd line) instead of a base change.  Neither has been looked at beyond the investigation.  Placement: 0.1.0 or 0.2.0 depending on triage.
 
 **Money wrapper refactor (prerequisite of the western money layer).**  Make the library and numeric money wrappers style-agnostic, define one "compact" convention for tight fields, keep stable entry points for the money routine across styles, and guarantee a maximum text length for the scout panel.  This changes no default output, so it is an efficiency/robustness change that belongs in the base, not in the layer.  Not started.  Placement: 0.2.0, before the western money layer.
 
@@ -129,17 +130,18 @@ These are not layers.
 | Known-issues triage | base | 0.1.0 | list copied, not triaged | testing |
 | VQ texture decision (redraw as raw) | base | before 0.1.0 | shipped as-is in beta | texture-delta doc |
 | REUSE lint, `doc/` and `docs/` merge, playtest sheet | base | 0.1.0 | not done | none |
-| hw-relocation docs update | base (docs) | 0.1.0 | not done | none |
-| Half-width relocation | base | 0.1.0 | implemented, played in Flycast | already in release |
+| hw-relocation docs update | base (docs) | 0.1.0 | done 2026-12-01, except the Known-issues line on alignment | none |
+| Half-width relocation | base | 0.1.0 | implemented, played in Flycast | in beta.1 and beta.2 |
 | Alignment 2 for relocation | base | 0.2.0 | measured offline, untested | boot test, word-read scan |
 | Three over-cap refit forms | base | later | not designed beyond code route | table-base patching |
 | Second short town form for club names | base | later | not done | text work |
 | Commentary clip timing | base | later | known, not investigated further | timing work |
 | `--prop-scale` (narrowed) | base | 0.1.0 or 0.2.0 | implemented in simulator only | trial disc, overlay test |
-| NENREP money coverage | base | 0.1.0 or 0.2.0 | identified, not fixed | none |
+| NENREP money coverage | base | 0.1.0 or 0.2.0 | English in place since beta.2 (glued), not on the money hook | none |
+| Head-count formats in ten other overlays | base | 0.1.0 or 0.2.0 | identified, not fixed | none |
 | Crowd-line unit (`man` versus `10k`) | base, or optional if taste | 0.2.0 | open decision | none |
 | Money wrapper refactor (style-agnostic wrappers, stable entry points) | base | 0.2.0 | not started | none |
-| Correct the changelog's annual-report line, add it to Known issues | base (docs) | 0.1.0-beta.2 | not done | none |
+| Correct the changelog's annual-report line, add it to Known issues | base (docs) | 0.1.0-beta.2 | done in beta.2 | none |
 | Layer mechanism in `release.py` and `apply_patch.py` | tooling | 0.2.0 | designed, not built | layer-size measurement |
 | Layer-size measurement | tooling | 0.2.0 | not done | a build per option |
 | Per-record variant field in `l10n` | tooling | 0.2.0 | not designed in detail | layer design |

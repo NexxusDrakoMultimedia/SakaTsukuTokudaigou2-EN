@@ -138,6 +138,8 @@ All five are prop8 with something switched off.  The junk overwrites are blanked
 
 ## 7. Half-width pointer strings (relocation, `--hw-relocate`, on prop7r only)
 
+Update 2026-12-01: relocation is no longer a prop7r-only trial.  `--refit on` forces it on, and it is in the standard flags, so every release disc (0.1.0-beta.1, beta.2) relocates.  It was played in Flycast on prop10e to prop10j and on both betas; real hardware, other emulators and a full season are still untested (`docs/hw-relocation.md`).  Use this section on any current release disc.
+
 | Screen | What to do | What good looks like | What to report |
 |---|---|---|---|
 | Club words, nations, leagues, foreign player-name parts | open the club-name word list, the overseas camp list, a league table, a match with foreign players | complete English words (refit forms, for example `Arg.` replaced by a longer form where the pool had room); no garbage, no Japanese, no crash on entering the screen | text that is Japanese, garbled, cut mid-word, or a crash when a screen with moved strings opens (name the overlay if you know it) |
