@@ -10,6 +10,11 @@ patch bytes (corrections, rebuilt art).  Pre-releases carry a suffix (`-beta.1`)
 
 ## [Unreleased]
 
+### Fixed
+
+- The Chugoku region of Japan was shown as `China` in the region lists (Tohoku, Kanto ... Kansai, Chugoku, Shikoku, Kyushu) of 52 game files.  In the country lists, the national-team commentary and the player profiles 中国 does mean China and is unchanged.
+- The commentary captions `UAEStadium` and `USStadium` now have their missing space (`UAE Stadium`, `US Stadium`).
+
 ## [0.1.0-beta.2] - 2026-11-16
 
 Second beta.  Fixes the match-time crash of beta.1 (confirmed in play), repaints the in-match Attack/Defend labels, translates the annual report head counts, and opens Name Entry on the half-width letters.

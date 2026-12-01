@@ -27490,7 +27490,7 @@
 {"id":"229f0880","jah":"c742def7ad364cbca2256417f2b7e99a","en":"Acapulc Stadium","max_bytes":75,"ctx":"clip yh\\yh_stadi_0191 seg 0/1 slot 16","fmt":"bcast"}
 {"id":"229f4880","jah":"cdc0a82ed5dd2da238969c89b971e5fa","en":"Mexico City Stadium","max_bytes":75,"ctx":"clip yh\\yh_stadi_0192 seg 0/1 slot 16","fmt":"bcast"}
 {"id":"229f9880","jah":"1e37239fd2c98db07b7ccf197e006527","en":"Mexico Stadium","max_bytes":75,"ctx":"clip yh\\yh_stadi_0193 seg 0/1 slot 16","fmt":"bcast"}
-{"id":"229fd880","jah":"9fe44bc7bb28388dd3ee371b4db5489d","en":"USStadium","max_bytes":75,"ctx":"clip yh\\yh_stadi_0194 seg 0/1 slot 16","fmt":"bcast"}
+{"id":"229fd880","jah":"9fe44bc7bb28388dd3ee371b4db5489d","en":"US Stadium","max_bytes":75,"ctx":"clip yh\\yh_stadi_0194 seg 0/1 slot 16","fmt":"bcast"}
 {"id":"22a01880","jah":"8e1a7b92118896f7a409f6551ffa9fa9","en":"Jamaica Stadium","max_bytes":75,"ctx":"clip yh\\yh_stadi_0195 seg 0/1 slot 16","fmt":"bcast"}
 {"id":"22a05880","jah":"d86b67f9e626f6da35fbe8cab1abf9de","en":"Costa Rica Stadium","max_bytes":75,"ctx":"clip yh\\yh_stadi_0196 seg 0/1 slot 16","fmt":"bcast"}
 {"id":"22a09880","jah":"c42eba7691c948e17a4d6a86bbae2c01","en":"El Salvador Stadium","max_bytes":75,"ctx":"clip yh\\yh_stadi_0197 seg 0/1 slot 16","fmt":"bcast"}
