@@ -62,7 +62,7 @@ Copied from `CHANGELOG.md` (beta.1 and beta.2), grouped.  Each is to be fixed, a
 - VQ textures: 236 of 637 ship as-is with a re-quantised codebook.  Redrawing them as raw textures (`docs/texture-delta.md` section 6, option b) is to be looked at before the non-beta release.
 - Run the REUSE lint and fix what it reports.
 - Merge `doc/` and `docs/` into one folder.
-- Done 2026-12-01: `docs/hw-relocation.md` and the playtest checklist section 7 now say that half-width relocation is on in every release (through `--refit on`), what was played and what is unproven, and the hw-relocation document has dated counts (76 overlays carry relocatable records, 70 still have movable ones after the denylist).  Still open: one line in the changelog's Known issues about the alignment rule (relocated strings start 4-byte aligned; together with the denylist this leaves about 23,800 refit forms at the short form, and the alignment has not been checked on hardware).
+- Done 2026-12-01: `docs/hw-relocation.md` and the playtest checklist section 7 now say that half-width relocation is on in every release (through `--refit on`), what was played and what is unproven, and the hw-relocation document has dated counts (76 overlays carry relocatable records, 70 still have movable ones after the denylist).  The changelog's `[Unreleased]` Known issues now has the line about the alignment rule (relocated strings start 4-byte aligned; about 23,800 refit forms stay at the short form; the alignment has not been checked on hardware).
 - Finish the playtest sheet so testers have one place to report.
 
 ### 2.4 Exit criteria
@@ -130,7 +130,7 @@ These are not layers.
 | Known-issues triage | base | 0.1.0 | list copied, not triaged | testing |
 | VQ texture decision (redraw as raw) | base | before 0.1.0 | shipped as-is in beta | texture-delta doc |
 | REUSE lint, `doc/` and `docs/` merge, playtest sheet | base | 0.1.0 | not done | none |
-| hw-relocation docs update | base (docs) | 0.1.0 | done 2026-12-01, except the Known-issues line on alignment | none |
+| hw-relocation docs update | base (docs) | 0.1.0 | done 2026-12-01, with the Known-issues line on alignment | none |
 | Half-width relocation | base | 0.1.0 | implemented, played in Flycast | in beta.1 and beta.2 |
 | Alignment 2 for relocation | base | 0.2.0 | measured offline, untested | boot test, word-read scan |
 | Three over-cap refit forms | base | later | not designed beyond code route | table-base patching |
