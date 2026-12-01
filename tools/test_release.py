@@ -588,7 +588,9 @@ def test_py38():
     for n in ('apply_patch.py', 'vcdiff.py', 'verify_dist.py'):
         with open(os.path.join(HERE, n), encoding='utf8') as f:
             head = f.read(200)
+        # REUSE-IgnoreStart  (the string below is a value to look for, not this file's licence tag)
         check('SPDX-License-Identifier: GPL-3.0-or-later' in head, '%s keeps the SPDX/copyright header' % n)
+        # REUSE-IgnoreEnd
     ast.parse(R.single_file_apply(), feature_version=(3, 8))
     check(True, 'the generated single-file apply_patch.py parses as Python 3.8')
 
