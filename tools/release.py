@@ -713,6 +713,9 @@ STATEMENTS_MD = [
     '<a href="https://0rwx.com/"><picture><source media="(prefers-color-scheme: dark)" srcset="https://0rwx.com/static/AI-X-dark.svg">'
     '<img src="https://0rwx.com/static/AI-X-light.svg" height="48" alt="0RWX AI:X, AI made"></picture></a>',
     "",
+    "<sub>[0RWX](https://0rwx.com/) badge by [Namtao Productions](https://www.namtao.com/), "
+    "[CC0](https://creativecommons.org/publicdomain/zero/1.0/).</sub>",
+    "",
     "This project follows the [0RWX](https://0rwx.com/) framework at level **EXECUTE (AI:X)**, which 0RWX calls AI made. Claude (by",
     "Anthropic) did most of the making here, run as agents and workflows: the reverse engineering, the build and patch tools, the English",
     "text, the repainted textures and the documents. My job was to direct it, play-test it and curate what goes in.",
@@ -720,8 +723,6 @@ STATEMENTS_MD = [
     "I'm not anti-AI, and I'm not pro-AI either. I'm pro choice: you get to decide what you're comfortable with, and this disclosure is",
     "here to help you do that. If generative AI really isn't your thing, that's fair, and this project probably isn't for you. And if",
     "you're bringing far-right politics along, this isn't the place for you either.",
-    "",
-    "<sub>0RWX badge by Namtao Productions, [CC0](https://creativecommons.org/publicdomain/zero/1.0/).</sub>",
 ]
 
 
