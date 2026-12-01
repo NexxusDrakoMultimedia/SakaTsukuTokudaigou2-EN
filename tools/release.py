@@ -499,7 +499,7 @@ def readme_md(man, changelog_text=None):
     w("# %s %s%s" % (P, V, (" (%s)" % status) if status else ""))
     w("")
     if dev:
-        w("> **DEVELOPMENT BUILD - not a release.** %s" % dev)
+        w("> **DEVELOPMENT BUILD: not a release.** %s" % dev)
         w("")
     w("An English patch for **%s** (Sega Dreamcast, Japan, HDR-0183), applied to **your own dump** of the Japanese disc. The" % man["game"]["title"])
     w("patches are standard xdelta3 / VCDIFF (RFC 3284) files with no compression, so any xdelta tool applies them.")
@@ -664,6 +664,8 @@ def readme_md(man, changelog_text=None):
     w("  (https://github.com/googlefonts/roboto-classic), SIL Open Font License 1.1 (`LICENSES/OFL-1.1.txt`).")
     w("* The VCDIFF code in `apply_patch.py` is adapted from the LMAST-Reverse project (same author); xdelta3 (Joshua MacDonald and contributors) is used to cross-check every patch.")
     w("* Staff names in the credits were romanised with the help of public credit databases (Sega Retro, MobyGames); some readings are uncertain (section 8).")
+    w("* AI: Claude (by Anthropic) did most of the making, under the maintainer's direction; level EXECUTE (AI:X) of the 0RWX framework")
+    w("  (section 13). Responsibility for what is published stays with the maintainer.")
     w("* The original game is (c) its owners; the club and competition names belong to theirs. This is an unofficial fan translation and is not affiliated with them.")
     w("")
     w("## 10. Reporting problems")
@@ -671,7 +673,56 @@ def readme_md(man, changelog_text=None):
     w("Report bugs, wrong or missing translations and screens that are still Japanese at https://github.com/NexxusDrakoMultimedia/SakaTsukuTokudaigou2-EN/issues .")
     w("Please say which version (%s), which dump form you used, which emulator and its version, the output of `python apply_patch.py <dump> --verify`," % V)
     w("and for a text problem the screen and how you reached it (a screenshot helps). Do not attach the game, a disc image or a save file made from a patched disc.")
+    w("")
+    L.extend(STATEMENTS_MD)
     return "\n".join(L) + "\n"
+
+
+# The three statements of the Nexxus Drako Multimedia design system (its values page), word for word; also in the root README.md.
+# The flags (Wikimedia Commons) and the 0RWX badge (0rwx.com, CC0) are linked, not shipped in the bundle; offline, the alt text
+# and credit lines remain.
+STATEMENTS_MD = [
+    "## 11. Acknowledgement of Country",
+    "",
+    '<a href="https://commons.wikimedia.org/wiki/File:Australian_Aboriginal_Flag.svg"><img src="https://upload.wikimedia.org/wikipedia/commons/3/3f/'
+    'Australian_Aboriginal_Flag.svg" height="48" alt="Australian Aboriginal flag"></a>',
+    "",
+    "<sub>Australian Aboriginal flag designed by [Harold Thomas](https://en.wikipedia.org/wiki/Harold_Thomas_(artist)). Vector by Trisreed via "
+    "[Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Australian_Aboriginal_Flag.svg), copyrighted free use.</sub>",
+    "",
+    "Nexxus Drako Multimedia is created on the stolen lands of the Jagera and Turrbal peoples, in what is now called Brisbane.",
+    "Sovereignty was never ceded. This always was, and always will be, Aboriginal land. I pay my respects to Jagera and Turrbal",
+    "Elders past and present, to all Aboriginal and Torres Strait Islander peoples, and to Australian South Sea Islander peoples.",
+    "Colonisation didn't end; it's ongoing, and I back First Nations-led fights for land back, treaty and truth-telling.",
+    "",
+    "## 12. Queer by design",
+    "",
+    '<a href="https://commons.wikimedia.org/wiki/File:Intersex-inclusive_pride_flag.svg"><img src="https://upload.wikimedia.org/wikipedia/commons/6/60/'
+    'Intersex-inclusive_pride_flag.svg" height="48" alt="Intersex-Inclusive Progress Pride flag"></a>',
+    "",
+    "<sub>Intersex-Inclusive Progress Pride flag designed by [Valentino Vecchietti](https://en.wikipedia.org/wiki/Valentino_Vecchietti). Vector by Nikki "
+    "via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Intersex-inclusive_pride_flag.svg), "
+    "[CC0](https://creativecommons.org/publicdomain/zero/1.0/).</sub>",
+    "",
+    "Nexxus Drako Multimedia is queer-run and queer-made. Trans, nonbinary, intersex, asexual, aromantic, bi, pan, lesbian, gay and",
+    "every other queer voice is welcome here, and actively backed. Not tolerated, backed. Transphobia, intersexphobia, homophobia,",
+    "biphobia, acephobia and any other bigotry get you removed, no warnings and no debate. Trans rights are human rights.",
+    "",
+    "## 13. AI usage disclosure",
+    "",
+    '<a href="https://0rwx.com/"><picture><source media="(prefers-color-scheme: dark)" srcset="https://0rwx.com/static/AI-X-dark.svg">'
+    '<img src="https://0rwx.com/static/AI-X-light.svg" height="48" alt="0RWX AI:X, AI made"></picture></a>',
+    "",
+    "This project follows the [0RWX](https://0rwx.com/) framework at level **EXECUTE (AI:X)**, which 0RWX calls AI made. Claude (by",
+    "Anthropic) did most of the making here, run as agents and workflows: the reverse engineering, the build and patch tools, the English",
+    "text, the repainted textures and the documents. My job was to direct it, play-test it and curate what goes in.",
+    "",
+    "I'm not anti-AI, and I'm not pro-AI either. I'm pro choice: you get to decide what you're comfortable with, and this disclosure is",
+    "here to help you do that. If generative AI really isn't your thing, that's fair, and this project probably isn't for you. And if",
+    "you're bringing far-right politics along, this isn't the place for you either.",
+    "",
+    "<sub>0RWX badge by Namtao Productions, [CC0](https://creativecommons.org/publicdomain/zero/1.0/).</sub>",
+]
 
 
 def TITLE_SHORT(man):

@@ -1,4 +1,4 @@
-# SakaTsuku Tokudaigou 2 - English patch
+# SakaTsuku Tokudaigou 2: English patch
 
 **Version 0.1.0-beta.2 (beta), 2026-11-16.**  An English translation of **Sakatsuku Tokudaigou 2: J.League Pro Soccer Club o Tsukurou!**
 (Sega Dreamcast, Japan, HDR-0183), made by reverse engineering the game and rebuilding the disc.  The project ships **patches only**:
@@ -124,6 +124,8 @@ Do not attach the game, a disc image or a save made from a patched disc.
   (`LICENSES/OFL-1.1.txt`, notice in `doc/NOTICE-fonts.md`).
 * The VCDIFF code in `apply_patch.py` is adapted from the LMAST-Reverse project (same author); xdelta3 (Joshua MacDonald and contributors) cross-checks every patch.
 * Staff names in the credits were romanised with the help of public credit databases (Sega Retro, MobyGames).
+* AI: Claude (by Anthropic) did most of the making, under the maintainer's direction; level EXECUTE (AI:X) of the 0RWX framework, see
+  [AI usage disclosure](#ai-usage-disclosure) and [`CONTRIBUTORS.md`](CONTRIBUTORS.md).  Responsibility for what is published stays with the maintainer.
 * The original game, its club and competition names belong to their owners; this is an unofficial fan translation and is not affiliated with them.
 
 ## Licence
@@ -140,6 +142,32 @@ A release and this repository contain no original Sega pixels: the xdelta files 
 not the Japanese itself; the Japanese is read locally from the player's own disc (`tools/setup_from_disc.py`).  `REUSE.toml` is the machine-readable licence map (REUSE 3.x).
 Credit line for CC-BY-SA reuse: "SakaTsuku2-EN project, Nexxus Drako Multimedia, CC BY-SA 4.0".  In plain words: you may share and adapt the translated text and art if you credit the project and
 release your changes under the same licence; you may use and change the tools under the GPL; you need your own copy of the game to use any of it.
+
+## Acknowledgement of Country
+
+<a href="https://commons.wikimedia.org/wiki/File:Australian_Aboriginal_Flag.svg"><img src="https://upload.wikimedia.org/wikipedia/commons/3/3f/Australian_Aboriginal_Flag.svg" height="48" alt="Australian Aboriginal flag"></a>
+
+<sub>Australian Aboriginal flag designed by [Harold Thomas](https://en.wikipedia.org/wiki/Harold_Thomas_(artist)). Vector by Trisreed via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Australian_Aboriginal_Flag.svg), copyrighted free use.</sub>
+
+Nexxus Drako Multimedia is created on the stolen lands of the Jagera and Turrbal peoples, in what is now called Brisbane. Sovereignty was never ceded. This always was, and always will be, Aboriginal land. I pay my respects to Jagera and Turrbal Elders past and present, to all Aboriginal and Torres Strait Islander peoples, and to Australian South Sea Islander peoples. Colonisation didn't end; it's ongoing, and I back First Nations-led fights for land back, treaty and truth-telling.
+
+## Queer by design
+
+<a href="https://commons.wikimedia.org/wiki/File:Intersex-inclusive_pride_flag.svg"><img src="https://upload.wikimedia.org/wikipedia/commons/6/60/Intersex-inclusive_pride_flag.svg" height="48" alt="Intersex-Inclusive Progress Pride flag"></a>
+
+<sub>Intersex-Inclusive Progress Pride flag designed by [Valentino Vecchietti](https://en.wikipedia.org/wiki/Valentino_Vecchietti). Vector by Nikki via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Intersex-inclusive_pride_flag.svg), [CC0](https://creativecommons.org/publicdomain/zero/1.0/).</sub>
+
+Nexxus Drako Multimedia is queer-run and queer-made. Trans, nonbinary, intersex, asexual, aromantic, bi, pan, lesbian, gay and every other queer voice is welcome here, and actively backed. Not tolerated, backed. Transphobia, intersexphobia, homophobia, biphobia, acephobia and any other bigotry get you removed, no warnings and no debate. Trans rights are human rights.
+
+## AI usage disclosure
+
+<a href="https://0rwx.com/"><picture><source media="(prefers-color-scheme: dark)" srcset="https://0rwx.com/static/AI-X-dark.svg"><img src="https://0rwx.com/static/AI-X-light.svg" height="48" alt="0RWX AI:X, AI made"></picture></a>
+
+This project follows the [0RWX](https://0rwx.com/) framework at level **EXECUTE (AI:X)**, which 0RWX calls AI made. Claude (by Anthropic) did most of the making here, run as agents and workflows: the reverse engineering, the build and patch tools, the English text, the repainted textures and the documents. My job was to direct it, play-test it and curate what goes in.
+
+I'm not anti-AI, and I'm not pro-AI either. I'm pro choice: you get to decide what you're comfortable with, and this disclosure is here to help you do that. If generative AI really isn't your thing, that's fair, and this project probably isn't for you. And if you're bringing far-right politics along, this isn't the place for you either.
+
+<sub>0RWX badge by Namtao Productions, [CC0](https://creativecommons.org/publicdomain/zero/1.0/).</sub>
 
 ## For contributors
 

@@ -6,9 +6,19 @@ This file ships in every release. It tells you how to apply the patch, and it ex
 deliberately stays close to the Japanese original (money in oku and man, kyu and dan ranks, place-name endings and so
 on), so that nothing in the game has to stop and explain itself.
 
-Contents: 1 What this is - 2 Applying the patch - 3 Money: oku and man - 4 Names - 5 Places and club names -
-6 Ranks, counters, positions and other Japanese terms - 7 The name-entry screen - 8 Known rough spots - 9 Build options -
-10 Credits and licence - 11 FAQ
+Contents:
+
+1. What this is
+2. Applying the patch
+3. Money: oku and man
+4. Names
+5. Places and club names
+6. Ranks, counters, positions and other Japanese terms
+7. The name-entry screen
+8. Known rough spots
+9. Build options
+10. Credits and licence
+11. FAQ
 
 ---
 
@@ -332,6 +342,8 @@ and `docs/pipeline.md` in the source tree). The standard build is
 * **Thanks:** Nexxus Drako, and the **Community Discord** (https://discord.gg/7DNrGye9TZ).
 * The built-in VCDIFF (xdelta3) decoder in `apply_patch.py` is adapted from the author's LMAST-Reverse project; xdelta3 is used
   to cross-check every patch. The patched game was run in the Flycast emulator.
+* **AI:** Claude (by Anthropic) did most of the making, under the maintainer's direction; level EXECUTE (AI:X) of the 0RWX
+  framework (see "AI usage disclosure" below). Responsibility for what is published stays with the maintainer.
 * **Licence of the tools:** the patch tooling (`apply_patch.py`, `verify_dist.py`, the build scripts) is free software under
   the **GNU General Public License, version 3 or (at your option) any later version (GPL-3.0-or-later)**. The full text is in
   `LICENSE` and `LICENSES/GPL-3.0-or-later.txt`.
@@ -347,6 +359,30 @@ and `docs/pipeline.md` in the source tree). The standard build is
   art, music and code belong to their rights holders and are **not licensed by this project**; this project claims nothing
   over them. The translated text and repainted pictures exist in this download only inside the deltas.
 * Football clubs and competitions are named as in 1999-2000; they belong to their owners.
+
+### Acknowledgement of Country
+
+Made on stolen Jagera and Turrbal land. Sovereignty never ceded. Always was, always will be Aboriginal land.
+
+### Queer by design
+
+Nexxus Drako Multimedia is queer-run and queer-made. Trans, nonbinary, intersex, asexual, aromantic, bi, pan, lesbian, gay and
+every other queer voice is welcome here, and actively backed. Not tolerated, backed. Transphobia, intersexphobia, homophobia,
+biphobia, acephobia and any other bigotry get you removed, no warnings and no debate. Trans rights are human rights.
+
+### AI usage disclosure
+
+<a href="https://0rwx.com/"><picture><source media="(prefers-color-scheme: dark)" srcset="https://0rwx.com/static/AI-X-dark.svg"><img src="https://0rwx.com/static/AI-X-light.svg" height="48" alt="0RWX AI:X, AI made"></picture></a>
+
+This project follows the 0RWX framework (https://0rwx.com/) at level **EXECUTE (AI:X)**, which 0RWX calls AI made. Claude (by
+Anthropic) did most of the making here, run as agents and workflows: the reverse engineering, the build and patch tools, the
+English text, the repainted textures and the documents. My job was to direct it, play-test it and curate what goes in.
+
+I'm not anti-AI, and I'm not pro-AI either. I'm pro choice: you get to decide what you're comfortable with, and this disclosure is
+here to help you do that. If generative AI really isn't your thing, that's fair, and this project probably isn't for you. And if
+you're bringing far-right politics along, this isn't the place for you either.
+
+0RWX badge by Namtao Productions, CC0 (https://creativecommons.org/publicdomain/zero/1.0/).
 
 ## 11. FAQ
 

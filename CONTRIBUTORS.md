@@ -11,7 +11,7 @@ This list is taken from what the repository, its git history and `README.md` alr
 
 ## AI assistance
 
-Every commit in the history carries a `Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>` trailer.  Parts of the work were therefore developed with the help of Claude (Anthropic), working under the maintainer's direction.
+Every commit in the history carries a `Co-Authored-By` trailer naming Claude: `Claude Sonnet 5.5 <noreply@anthropic.com>` on the commits up to 2026-11-16, `Claude Opus 5.5 <noreply@anthropic.com>` from 2026-11-30.  Parts of the work were therefore developed with the help of Claude (Anthropic), working under the maintainer's direction.
 Responsibility for what is published stays with the maintainer.
 
 ## Third-party work this project builds on
